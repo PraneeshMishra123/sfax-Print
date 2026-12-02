@@ -1,11 +1,11 @@
 {
   "name": "sfax-print",
-  "version": "1.0.1",
+  "version": "1.0.6",
   "description": "SFAX Print - decrypts and prints messages for post offices",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node test/unit.js",
+    "test": "node test/unit.js && node test/ui-smoke.js",
     "dist": "electron-builder --win nsis"
   },
   "dependencies": {
@@ -23,10 +23,12 @@
       "preload.js",
       "renderer.*",
       "config.json",
-      "lib/**"
+      "lib/**",
+      "assets/**"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "signAndEditExecutable": false
     },
     "publish": [
       {
@@ -38,8 +40,5 @@
     "nsis": {
       "artifactName": "SFAX-Print-Setup.${ext}"
     }
-  },
-  "allowScripts": {
-    "electron@33.4.11": true
   }
 }

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "note": "Dot matrix (impact) printer models the app recognises, with the other names they appear under. Add models here and rebuild. Set verified to true once you have tried the model on real hardware.",
+  "usbVendors": { "04B8": "Epson", "0519": "Star Micronics", "04F9": "Brother", "04A9": "Canon", "03F0": "HP", "04E8": "Samsung", "04DA": "Panasonic" },
+  "families": [
+    { "vendor": "epson", "model": "\\b(LX|FX|LQ|DLQ)[- ]?\\d{3,4}", "label": "Epson LX, FX, LQ series" },
+    { "vendor": "tvs", "model": "\\bMSP[- ]?\\d{3}", "label": "TVS MSP series" },
+    { "vendor": "panasonic", "model": "\\bKX-?P\\d{3,4}", "label": "Panasonic KX-P series" },
+    { "vendor": "star", "model": "\\bLC-?\\d{2}", "label": "Star LC series" },
+    { "vendor": "oki", "model": "\\bML-?\\d{3,4}", "label": "OKI Microline series" }
+  ],
+  "models": [
+    { "brand": "Epson", "model": "LX-300", "aliases": ["LX-300+", "LX-300+II", "LX-300 ESC/P2"], "verified": false },
+    { "brand": "Epson", "model": "LX-310", "aliases": ["LX310 ESC/P"], "verified": false },
+    { "brand": "Epson", "model": "LX-350", "aliases": ["LX350 ESC/P", "LX-350 Series"], "verified": false },
+    { "brand": "Epson", "model": "LX-810", "aliases": ["LX810"], "verified": false },
+    { "brand": "Epson", "model": "LX-1170", "aliases": ["LX-1170II"], "verified": false },
+    { "brand": "Epson", "model": "LX-1350", "aliases": ["LX1350"], "verified": false },
+    { "brand": "Epson", "model": "FX-80", "aliases": ["FX-86e"], "verified": false },
+    { "brand": "Epson", "model": "FX-890", "aliases": ["FX-890II", "FX890 ESC/P"], "verified": false },
+    { "brand": "Epson", "model": "FX-2175", "aliases": ["FX-2175II"], "verified": false },
+    { "brand": "Epson", "model": "FX-2190", "aliases": ["FX-2190II"], "verified": false },
+    { "brand": "Epson", "model": "LQ-300", "aliases": ["LQ-300+II"], "verified": false },
+    { "brand": "Epson", "model": "LQ-310", "aliases": ["LQ310 ESC/P2"], "verified": false },
+    { "brand": "Epson", "model": "LQ-350", "aliases": ["LQ350 ESC/P2"], "verified": false },
+    { "brand": "Epson", "model": "LQ-590", "aliases": ["LQ-590II"], "verified": false },
+    { "brand": "Epson", "model": "LQ-690", "aliases": ["LQ-690II"], "verified": false },
+    { "brand": "Epson", "model": "LQ-2090", "aliases": ["LQ-2090II"], "verified": false },
+    { "brand": "Epson", "model": "LQ-2190", "aliases": ["LQ2190"], "verified": false },
+    { "brand": "TVS", "model": "MSP 240", "aliases": ["MSP 240 Classic", "TVS-E MSP 240"], "verified": false },
+    { "brand": "TVS", "model": "MSP 250", "aliases": ["MSP 250 Champion", "MSP 250 Star", "TVS-E MSP 250"], "verified": false },
+    { "brand": "TVS", "model": "MSP 270", "aliases": ["MSP 270 Star", "TVS-E MSP 270"], "verified": false },
+    { "brand": "Star", "model": "LC-20", "aliases": ["Star LC20"], "verified": false },
+    { "brand": "Star", "model": "LC-24-200", "aliases": ["Star LC24-200"], "verified": false },
+    { "brand": "OKI", "model": "ML-280", "aliases": ["Microline 280", "ML280 Elite"], "verified": false },
+    { "brand": "OKI", "model": "ML-390", "aliases": ["Microline 390", "ML390 Turbo"], "verified": false },
+    { "brand": "OKI", "model": "ML-3320", "aliases": ["Microline 3320"], "verified": false },
+    { "brand": "Panasonic", "model": "KX-P1121", "aliases": ["KX-P1121i"], "verified": false },
+    { "brand": "Panasonic", "model": "KX-P1131", "aliases": ["KX-P1131i"], "verified": false },
+    { "brand": "Panasonic", "model": "KX-P1150", "aliases": ["KX-P1150 II"], "verified": false },
+    { "brand": "Panasonic", "model": "KX-P1180", "aliases": ["KX-P1180i"], "verified": false }
+  ]
+}

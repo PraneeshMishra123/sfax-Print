@@ -1,6 +1,6 @@
 {
-  "server": "https://sfax-lvsn.onrender.com",
-  "escrowFingerprint": "0721 2a09 ad7f 70e3 03c0 0f59 b3ac a73c",
+  "server": "https://sfax-8rm1.onrender.com",
+  "escrowFingerprint": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAxawYVRNER7QjNRD2Hw+ISUXEBgmsoL/Mnurg72ogFSFxwxhcJhSDyf+2AHiCfZFPWWVROFDVq1YJ+Sr4UgegVDPfVtWtTc5iUaBsolRdm0Kw1E/8yZDG2KFAXfPsnzkly38dfi4OAXrKVloNYe0ksKcyoWjMlxJyKuhGnSmGU7pC0PyB1QVlMqs5w/GrL448UHuiv4dToPkjpS0ksIowAaYaxyDwVkFHtrvhc2k/YwU2UDoQzO+UsV7Lm1SehWe2+QVSJTZGXFO1ix02eRPAa+9j5pQ/WDwtk7+MZx8FOhvU7jr5EwfFiuMV03tdQEa0oR+3Xf6tOi8+OHKv8vh59txWxjMKFHU7qVAFl/6Qn1+WL+vJLZSdWIDL7xG8cFS9hA+BYIBSVmn8fbk7NUO8wNgTmOz8T02VjiH78lDvf6MQ1bLe0YVv5q99owqS4u9FGal8M796lFxYM/WPaCzBVzJuJyN5r6hu63kw9Ex6VeCw2T1HluQplQrMCf5MmdXjAgMBAAE=",
   "allowedPrinters": [],
-  "layout": { "cols": 76, "rows": 60 }
+  "layout": { "cols": 76, "rows": 60, "messageSheets": 3 }
 }
