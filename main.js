@@ -1,15 +1,14 @@
-// SFAX Print - main process. Keys and decrypted messages never reach the screen (renderer).
 const { app, BrowserWindow, ipcMain, safeStorage, dialog, Menu } = require('electron');
 const fs = require('fs'), path = require('path');
 const C = require('./lib/crypto'), K = require('./lib/core'), L = require('./lib/layout'), I = require('./lib/printer-info'), W = require('./lib/win-printers');
 const cfg = require('./config.json');
 const cl = K.client(cfg.server, app.getVersion());
-let win, pin = null, priv = null;   // priv lives in memory only while logged in
+let win, pin = null, priv = null;
 
 if (!app.requestSingleInstanceLock()) app.quit();
 const keyPath = (p) => path.join(app.getPath('userData'), 'key-' + p + '.bin');
 const logPath = () => path.join(app.getPath('userData'), 'print-log.jsonl');
-function store(p, key) {   // key at rest is encrypted by the OS (Windows DPAPI), tied to this Windows user
+function store(p, key) {
   if (!safeStorage.isEncryptionAvailable()) throw new Error('This computer cannot protect keys (OS encryption is unavailable).');
   fs.writeFileSync(keyPath(p), safeStorage.encryptString(key), { mode: 0o600 });
 }
@@ -19,8 +18,6 @@ const publicOf = (privB64) => require('crypto').createPublicKey(require('crypto'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const logo = (f) => { try { return 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64'); } catch (e) { return ''; } };
-// Sheet 1 starts with the letterhead: Trigun logo (left), the three heading lines (centre), IIITDM logo (right), then a rule.
-// The remaining lines are plain monospaced text exactly as before. If a logo file is missing, the text heading is printed instead.
 function sheetHtml(sheets, i) {
   const lines = sheets[i].split('\n'), n = sheets.headerLines || 0, a = logo('trigun-logo.png'), b = logo('iiitdmk-logo.png');
   if (i !== 0 || !n || !a || !b) return '<pre>' + (esc(sheets[i]) || '&nbsp;') + '</pre>';
@@ -40,7 +37,7 @@ async function printSheets(sheets, deviceName) {
 }
 
 ipcMain.handle('info', h(async () => ({ version: app.getVersion(), server: cfg.server })));
-ipcMain.handle('exportKey', h(async (pass) => {   // move this post office's key to another computer (locked with a passphrase)
+ipcMain.handle('exportKey', h(async (pass) => {
   if (!priv) throw new Error('This computer has no key yet.');
   if (!pass || pass.length < 8) throw new Error('Use a passphrase of at least 8 characters.');
   const r = await dialog.showSaveDialog(win, { defaultPath: 'sfax-key-' + pin + '.json', filters: [{ name: 'Key file', extensions: ['json'] }] });
@@ -55,7 +52,7 @@ ipcMain.handle('setup', h(async () => {
   store(pin, keys.privateKey); priv = keys.privateKey;
   return { fingerprint: await C.fingerprint(keys.publicKey) };
 }));
-ipcMain.handle('recover', h(async (pass) => {   // use a recovery file sent by the SFAX owner
+ipcMain.handle('recover', h(async (pass) => {
   if (!pin) throw new Error('Please login first.');
   const r = await dialog.showOpenDialog(win, { filters: [{ name: 'Recovery file', extensions: ['json'] }], properties: ['openFile'] });
   if (r.canceled) return { canceled: true };
@@ -66,7 +63,6 @@ ipcMain.handle('recover', h(async (pass) => {   // use a recovery file sent by t
   return { fingerprint: await C.fingerprint(o.publicKey) };
 }));
 ipcMain.handle('inbox', h(async () => ({ items: await cl.inbox() })));
-// Every printer on this computer, each marked as dot matrix (allowed) or not. Uses IEEE 1284 / USB details from Windows plus the model database.
 async function listPrinters() {
   const raw = await win.webContents.getPrintersAsync();
   let data = null; try { data = await W.collect(); } catch (e) { data = null; }
@@ -81,10 +77,10 @@ ipcMain.handle('print', h(async (id, printer) => {
   const p = (await listPrinters()).find(x => x.name === printer);
   if (!p || !p.allowed) throw new Error('Printing is only allowed on a dot matrix printer.');
   if (p.status === 'Offline') throw new Error('That printer is offline. Switch it on, check the cable, then try again.');
-  const c = await cl.cipher(id), d = await K.decrypt(priv, c);   // decrypted in memory only
+  const c = await cl.cipher(id), d = await K.decrypt(priv, c);
   await printSheets(L.buildSheets(d, { name: c.name, code: c.code, at: c.at, dcode: c.dcode }, cfg.layout), printer);
   await cl.printed(id);
-  fs.appendFileSync(logPath(), JSON.stringify({ id, at: Date.now(), printer }) + '\n');   // audit log: no message content
+  fs.appendFileSync(logPath(), JSON.stringify({ id, at: Date.now(), printer }) + '\n');
   return {};
 }));
 ipcMain.handle('logout', h(async () => { pin = null; priv = null; cl.clear(); return {}; }));
@@ -92,10 +88,10 @@ ipcMain.handle('logout', h(async () => { pin = null; priv = null; cl.clear(); re
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({ width: 1100, height: 760, title: 'SFAX Print', webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: !app.isPackaged } });
-  win.setContentProtection(true);                 // blocks screenshots / screen capture of this window
+  win.setContentProtection(true);
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadFile(path.join(__dirname, 'renderer.html'));
-  try { require('electron-updater').autoUpdater.checkForUpdatesAndNotify(); } catch (e) { /* updates need the publish settings in package.json */ }
+  try { require('electron-updater').autoUpdater.checkForUpdatesAndNotify(); } catch (e) { }
 });
 app.on('window-all-closed', () => app.quit());

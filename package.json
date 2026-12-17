@@ -1,6 +1,6 @@
 {
   "name": "sfax-print",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "SFAX Print - decrypts and prints messages for post offices",
   "main": "main.js",
   "scripts": {
@@ -40,5 +40,8 @@
     "nsis": {
       "artifactName": "SFAX-Print-Setup.${ext}"
     }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }
